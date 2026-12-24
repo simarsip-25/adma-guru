@@ -1,0 +1,12 @@
+{
+  "name": "admaguru-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy",
+    "db:init:local": "npx wrangler d1 execute admaguru-db --local --file=./schema.sql",
+    "db:init:remote": "npx wrangler d1 execute admaguru-db --remote --file=./schema.sql"
+  }
+}

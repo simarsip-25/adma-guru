@@ -1,0 +1,25 @@
+name = "admaguru-api"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Pisahkan dengan koma jika lebih dari satu domain frontend (tanpa trailing slash)
+# Ganti dengan URL Cloudflare Pages Anda setelah deploy
+ALLOWED_ORIGINS = "https://admaguru.pages.dev,http://localhost:5173,http://localhost:3000"
+# Opsional untuk fitur Lupa Password via email (Resend):
+# APP_URL = "https://admaguru.pages.dev"
+# EMAIL_FROM = "AdmaGuru <noreply@domain-anda.id>"
+# Lalu simpan secret: npx wrangler secret put RESEND_API_KEY
+# Email administrator yang berhak membuka Panel Admin (pisah koma jika lebih dari satu):
+# ADMIN_EMAIL = "admin@domain-anda.id"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "admaguru-db"
+# Ganti dengan database_id hasil `npx wrangler d1 create admaguru-db`
+database_id = "GANTI_DENGAN_DATABASE_ID_D1"
+
+[[r2_buckets]]
+binding = "FILES"
+# Ganti dengan nama bucket hasil `npx wrangler r2 bucket create admaguru-files`
+bucket_name = "admaguru-files"
